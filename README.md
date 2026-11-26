@@ -30,7 +30,8 @@ dotnet test
 - One name per line; blank lines are skipped. Words are separated by spaces or tabs.
 - The file is read as UTF-8, with or without a byte order mark, and with Windows or Unix line endings.
 - The last word is the last name, and the words before it are given names.
-- Letter case doesn't affect the order.
+- Letter case doesn't affect the order, and accented letters sort next to their plain form (`Emile`, `Émile`, `Fred`). Names that differ only in case keep their input order.
+- Duplicate names are kept.
 - Names are printed as they were read, only with extra spaces removed. Spelling is never corrected: the example input has `Vaugh Lewis` while the example output shows `Vaughn Lewis`, and the program keeps `Vaugh`.
 - A line with no given names or more than three stops the run with an error that gives the line number. Nothing is written in that case.
 

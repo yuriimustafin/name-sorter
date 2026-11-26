@@ -5,6 +5,8 @@ namespace NameSorter;
 /// </summary>
 public sealed class PersonNameComparer : IComparer<PersonName>
 {
+    // Invariant culture gives the same order on every machine and, unlike an ordinal compare,
+    // sorts "Émile" next to "Emile" rather than after "Zoe".
     private static readonly StringComparer NameComparer = StringComparer.InvariantCultureIgnoreCase;
 
     public int Compare(PersonName? x, PersonName? y)

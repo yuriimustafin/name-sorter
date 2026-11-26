@@ -35,6 +35,14 @@ public class PersonNameComparerTests
     }
 
     [Fact]
+    public void SortsAccentedLettersNextToTheirPlainForm()
+    {
+        var sorted = Sort("Fred Zola", "Émile Zola", "Emile Zola");
+
+        Assert.Equal(["Emile Zola", "Émile Zola", "Fred Zola"], sorted);
+    }
+
+    [Fact]
     public void SortsTheExampleList()
     {
         var sorted = Sort(

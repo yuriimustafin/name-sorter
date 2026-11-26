@@ -26,6 +26,30 @@ public class NameListSorterTests
         Assert.Equal(["Marin Alvarez", "Leo Gardner"], file.Names);
     }
 
+    [Fact]
+    public void KeepsDuplicateNames()
+    {
+        var reader = new StubNameReader("Marin Alvarez", "Leo Gardner", "Marin Alvarez");
+        var writer = new RecordingNameWriter();
+
+        new NameListSorter(reader, [writer]).Run();
+
+        Assert.Equal(["Marin Alvarez", "Marin Alvarez", "Leo Gardner"], writer.Names);
+    }
+
+    [Theory]
+    [InlineData("adam smith", "Adam Smith")]
+    [InlineData("Adam Smith", "adam smith")]
+    public void KeepsInputOrderForNamesThatDifferOnlyInCase(string first, string second)
+    {
+        var reader = new StubNameReader("Zoe Smith", first, second);
+        var writer = new RecordingNameWriter();
+
+        new NameListSorter(reader, [writer]).Run();
+
+        Assert.Equal([first, second, "Zoe Smith"], writer.Names);
+    }
+
     private sealed class StubNameReader(params string[] names) : INameReader
     {
         public IEnumerable<PersonName> ReadNames() => names.Select(PersonName.Parse);
