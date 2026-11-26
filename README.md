@@ -8,10 +8,15 @@ The sorted list is printed to the screen and written to `sorted-names-list.txt` 
 
 Requires the [.NET 10 SDK](https://dotnet.microsoft.com/download).
 
+Install it once as a .NET tool, then run it from any folder:
+
 ```sh
-dotnet publish src/NameSorter -c Release -o publish
-./publish/name-sorter ./unsorted-names-list.txt
+dotnet pack src/NameSorter -o nupkg
+dotnet tool install --global --add-source ./nupkg name-sorter
+name-sorter ./unsorted-names-list.txt
 ```
+
+To remove it, or before reinstalling after a code change: `dotnet tool uninstall --global name-sorter`.
 
 Or run it straight from source:
 

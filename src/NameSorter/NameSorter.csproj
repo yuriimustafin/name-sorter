@@ -6,6 +6,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <AssemblyName>name-sorter</AssemblyName>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>name-sorter</ToolCommandName>
   </PropertyGroup>
 
 </Project>
