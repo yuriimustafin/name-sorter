@@ -1,2 +1,46 @@
 # name-sorter
-Build a name sorter. Given a set of names, order that set first by last name, then by any given names the person may have. A name must have at least 1 given name and may have up to 3 given names.
+
+Sorts a list of names by last name, then by given names. Each name has 1 to 3 given names followed by a last name.
+
+The sorted list is printed to the screen and written to `sorted-names-list.txt` in the working directory, replacing any existing file.
+
+## Usage
+
+Requires the [.NET 10 SDK](https://dotnet.microsoft.com/download).
+
+```sh
+dotnet publish src/NameSorter -c Release -o publish
+./publish/name-sorter ./unsorted-names-list.txt
+```
+
+Or run it straight from source:
+
+```sh
+dotnet run --project src/NameSorter -- ./unsorted-names-list.txt
+```
+
+## Tests
+
+```sh
+dotnet test
+```
+
+## Input rules
+
+- One name per line; blank lines are skipped.
+- The last word is the last name, and the words before it are given names.
+- Letter case doesn't affect the order.
+- A line with no given names or more than three stops the run with an error that gives the line number. Nothing is written in that case.
+
+## How it fits together
+
+| Type | Responsibility |
+| --- | --- |
+| `PersonName` | Parses and formats a single name |
+| `PersonNameComparer` | The sort order: last name, then each given name in turn |
+| `INameReader` / `NameFileReader` | Where unsorted names come from |
+| `INameWriter` / `ConsoleNameWriter`, `NameFileWriter` | Where sorted names go |
+| `NameListSorter` | Reads, sorts, and hands the result to every writer |
+| `Program` | Wires the pieces together and turns errors into readable messages |
+
+To send the sorted names somewhere new, implement `INameWriter` and add it in `Program.cs`.
