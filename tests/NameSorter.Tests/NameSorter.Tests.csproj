@@ -22,4 +22,9 @@
     <ProjectReference Include="..\..\src\NameSorter\NameSorter.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Include="..\..\unsorted-names-list.txt" Link="TestData\unsorted-names-list.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="TestData\**" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>
