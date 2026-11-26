@@ -24,5 +24,16 @@ public sealed class NameFileReaderTests : IDisposable
         Assert.Equal(["Janet Parsons", "Leo Gardner"], names);
     }
 
+    [Fact]
+    public void ReportsTheLineNumberOfAnInvalidName()
+    {
+        File.WriteAllText(_path, "Janet Parsons\n\nParsons\n");
+
+        var error = Assert.Throws<FormatException>(() => new NameFileReader(_path).ReadNames().ToList());
+
+        Assert.Contains("line 3", error.Message);
+        Assert.Contains("'Parsons'", error.Message);
+    }
+
     public void Dispose() => File.Delete(_path);
 }
