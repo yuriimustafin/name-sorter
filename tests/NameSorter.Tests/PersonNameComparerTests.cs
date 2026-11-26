@@ -39,7 +39,7 @@ public class PersonNameComparerTests
     {
         var sorted = Sort(
             "Janet Parsons",
-            "Vaughn Lewis",
+            "Vaugh Lewis",
             "Adonis Julius Archer",
             "Shelby Nathan Yoder",
             "Marin Alvarez",
@@ -57,7 +57,7 @@ public class PersonNameComparerTests
                 "Beau Tristan Bentley",
                 "Hunter Uriah Mathew Clarke",
                 "Leo Gardner",
-                "Vaughn Lewis",
+                "Vaugh Lewis",
                 "London Lindsey",
                 "Mikayla Lopez",
                 "Janet Parsons",

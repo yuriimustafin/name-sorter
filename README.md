@@ -30,6 +30,7 @@ dotnet test
 - One name per line; blank lines are skipped.
 - The last word is the last name, and the words before it are given names.
 - Letter case doesn't affect the order.
+- Names are printed as they were read, only with extra spaces removed. Spelling is never corrected: the example input has `Vaugh Lewis` while the example output shows `Vaughn Lewis`, and the program keeps `Vaugh`.
 - A line with no given names or more than three stops the run with an error that gives the line number. Nothing is written in that case.
 
 ## How it fits together
