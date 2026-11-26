@@ -1,3 +1,5 @@
+using System.Text;
+
 namespace NameSorter.Tests;
 
 public sealed class NameFileReaderTests : IDisposable
@@ -22,6 +24,16 @@ public sealed class NameFileReaderTests : IDisposable
         var names = new NameFileReader(_path).ReadNames().Select(name => name.ToString());
 
         Assert.Equal(["Janet Parsons", "Leo Gardner"], names);
+    }
+
+    [Fact]
+    public void ReadsUtf8WithAByteOrderMarkAndWindowsLineEndings()
+    {
+        File.WriteAllText(_path, "Émile Zola\r\nLeo Gardner", new UTF8Encoding(encoderShouldEmitUTF8Identifier: true));
+
+        var names = new NameFileReader(_path).ReadNames().Select(name => name.ToString());
+
+        Assert.Equal(["Émile Zola", "Leo Gardner"], names);
     }
 
     [Fact]

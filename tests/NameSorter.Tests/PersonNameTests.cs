@@ -29,6 +29,15 @@ public class PersonNameTests
         Assert.Equal("Gardner", name.LastName);
     }
 
+    [Fact]
+    public void Parse_AcceptsTabsBetweenNames()
+    {
+        var name = PersonName.Parse("Leo\tJames\t\tGardner");
+
+        Assert.Equal(["Leo", "James"], name.GivenNames);
+        Assert.Equal("Gardner", name.LastName);
+    }
+
     [Theory]
     [InlineData("")]
     [InlineData("Gardner")]

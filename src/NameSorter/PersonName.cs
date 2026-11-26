@@ -20,7 +20,8 @@ public sealed class PersonName
     /// <exception cref="FormatException">The name has no given names or more than <see cref="MaxGivenNames"/>.</exception>
     public static PersonName Parse(string fullName)
     {
-        var parts = fullName.Split(' ', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+        // A null separator splits on any whitespace, so tabs work as well as spaces.
+        var parts = fullName.Split((char[]?)null, StringSplitOptions.RemoveEmptyEntries);
         var givenNameCount = parts.Length - 1;
 
         if (givenNameCount < 1 || givenNameCount > MaxGivenNames)
