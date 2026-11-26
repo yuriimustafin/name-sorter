@@ -1,5 +1,7 @@
 # name-sorter
 
+[![build](https://github.com/yuriimustafin/name-sorter/actions/workflows/build.yml/badge.svg)](https://github.com/yuriimustafin/name-sorter/actions/workflows/build.yml)
+
 Sorts a list of names by last name, then by given names. Each name has 1 to 3 given names followed by a last name.
 
 The sorted list is printed to the screen and written to `sorted-names-list.txt` in the working directory, replacing any existing file.
@@ -23,6 +25,8 @@ Or run it straight from source:
 ```sh
 dotnet run --project src/NameSorter -- ./unsorted-names-list.txt
 ```
+
+Every push to `main` also builds a standalone `name-sorter` binary for Linux, Windows and macOS that runs without .NET installed. Download it from the latest run on the [Actions](https://github.com/yuriimustafin/name-sorter/actions/workflows/build.yml) page.
 
 ## Tests
 

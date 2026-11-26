@@ -1,0 +1,12 @@
+root = true
+
+[*]
+indent_style = space
+indent_size = 4
+trim_trailing_whitespace = true
+
+[*.cs]
+insert_final_newline = true
+
+[*.{csproj,slnx,yml}]
+indent_size = 2

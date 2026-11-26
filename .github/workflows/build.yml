@@ -1,0 +1,65 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        # Each OS has its own line endings and path rules.
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/.nuget/packages
+          key: nuget-${{ runner.os }}-${{ hashFiles('**/*.csproj') }}
+
+      - run: dotnet restore
+
+      - name: Check formatting
+        if: runner.os == 'Linux'
+        run: dotnet format whitespace --folder --verify-no-changes
+
+      - run: dotnet build --no-restore -c Release
+
+      - run: dotnet test --no-build -c Release
+
+      - name: Sort the example list
+        shell: bash
+        run: |
+          dotnet run --project src/NameSorter --no-build -c Release -- ./unsorted-names-list.txt > screen.txt
+          diff tests/NameSorter.Tests/TestData/expected-sorted-names-list.txt screen.txt
+          diff tests/NameSorter.Tests/TestData/expected-sorted-names-list.txt sorted-names-list.txt
+
+      - name: Pack the .NET tool
+        if: github.event_name == 'push' && runner.os == 'Linux'
+        run: dotnet pack src/NameSorter -c Release -o nupkg
+
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push' && runner.os == 'Linux'
+        with:
+          name: name-sorter-tool
+          path: nupkg/*.nupkg
+
+      # A single self-contained file, for machines without .NET installed.
+      - name: Publish a standalone binary
+        if: github.event_name == 'push'
+        run: dotnet publish src/NameSorter -c Release --use-current-runtime --self-contained -p:PublishSingleFile=true -p:PackAsTool=false -o publish
+
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push'
+        with:
+          name: name-sorter-${{ runner.os }}
+          path: publish/
