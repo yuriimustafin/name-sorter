@@ -1,5 +1,7 @@
 ﻿using NameSorter;
 
+const string OutputFileName = "sorted-names-list.txt";
+
 if (args.Length != 1)
 {
     Console.Error.WriteLine("Usage: name-sorter <path-to-unsorted-names-file>");
@@ -8,7 +10,7 @@ if (args.Length != 1)
 
 var sorter = new NameListSorter(
     new NameFileReader(args[0]),
-    [new ConsoleNameWriter(Console.Out), new NameFileWriter("sorted-names-list.txt")]);
+    [new ConsoleNameWriter(Console.Out), new NameFileWriter(OutputFileName)]);
 
 try
 {
